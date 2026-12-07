@@ -1,6 +1,6 @@
 ---
-title: Note sulla versione 2026.11.0 di Cloud Manager
-description: Scopri la versione di Cloud Manager 2026.11.0 in Adobe Managed Services.
+title: Note sulla versione per Cloud Manager 2026.12.0
+description: Scopri la versione di Cloud Manager 2026.12.0 in Adobe Managed Services.
 feature: Release Information
 exl-id: cc1dc94b-129d-4de7-8e57-8fc5dcba7d9f
 TQID: 'https://experienceleague.adobe.com/4zfTpSYuFwrJZ-oeL1SObT14v2Rd--Z1hKn5JllHAro'
@@ -21,40 +21,35 @@ role_v2:
 topic_v2:
   - id: cdd65e7e-8839-44a2-bc21-0e03623b5dd1
     internal-label: Optimization
-source-git-commit: b48085c8209c0802f6f2d321865bd1a1ee786139
+source-git-commit: f8852a4adcf4193b69455834e9bcc8ffb518993a
 workflow-type: tm+mt
-source-wordcount: '324'
-ht-degree: 10%
+source-wordcount: '299'
+ht-degree: 11%
 ---
 
-# Note sulla versione 2026.11.0 di Cloud Manager in Adobe Managed Services {#release-notes}
+# Note sulla versione 2026.12.0 di Cloud Manager in Adobe Managed Services {#release-notes}
 
 <!-- add "hold: true" to metadata above to be able to commit/merge to Main WITHOUT Publishig -->
 
 <!-- RELEASE WIKI  https://wiki.corp.adobe.com/display/DMSArchitecture/Cloud+Manager+2025.04.0+Release -->
 
-Scopri la versione di [!UICONTROL Cloud Manager] 2026.11.0 in Adobe Managed Services.
+Scopri la versione di [!UICONTROL Cloud Manager] 2026.12.0 in Adobe Managed Services.
 
 Consulta anche le [note sulla versione corrente di Adobe Experience Manager as a Cloud Service](https://experienceleague.adobe.com/it/docs/experience-manager-cloud-service/content/release-notes/home).
 
 ## Date di pubblicazione {#release-date}
 
-La data di rilascio per [!UICONTROL Cloud Manager] 2026.11.0 è giovedì 5 novembre 2026.
+La data di rilascio per [!UICONTROL Cloud Manager] 2026.12.0 è giovedì 3 dicembre 2026.
 <!-- There are no significant new features or bug fixes in the May Cloud Manager release. -->
 
-La prossima versione pianificata è giovedì 3 dicembre 2026.
+La prossima versione pianificata è giovedì 21 gennaio 2027.
 
 <!-- SAVE FOR FUTURE POSSIBLE USE There are no significant new features or bug fixes in the May Cloud Manager release. -->
 
 ## Nuove funzioni {#new-features}
 
-### Pipeline a livello web per AEM Managed Services {#web-tier-pipelines}
+Non sono presenti nuove funzioni nella versione di Cloud Manager di questo mese.
 
-Cloud Manager ora supporta le pipeline dedicate a livello web per i programmi AMS, consentendo ai team di distribuire configurazioni a livello web e Dispatcher indipendentemente dalle distribuzioni full stack. Questo consente un’iterazione più rapida sulle modifiche a livello web, riducendo al contempo le esecuzioni di pipeline complete non necessarie.
-
-Quando viene configurata una pipeline a livello web, le pipeline full stack ignorano automaticamente la distribuzione a livello web per tale ambiente per evitare conflitti di distribuzione. La rimozione della pipeline a livello web ripristina automaticamente il comportamento di distribuzione predefinito. <!-- CMGR-27553 -->
-
-Consulta [Pipeline di configurazione a livello web](/help/overview/ci-cd-pipelines.md#web-tier-config-pipelines).
 
 ## Programmi Beta {#beta-program}
 
@@ -72,14 +67,14 @@ The following beta program opportunity is currently available:
 
 ## Correzioni di bug {#bug-fixes}
 
-
-* La scansione della qualità del codice non riesce nei progetti di grandi dimensioni. L’analisi della qualità del codice (SonarQube) genera registri di debug di più gigabyte e viene interrotta durante la scansione di alcune librerie in bundle, a causa di un errore di compilazione. La scansione è stata corretta in modo da essere completata normalmente sui progetti interessati. (CMGR-80025)
-
-* L’esportazione CSV di utilizzo dei siti mostrava che le etichette dei mesi venivano spostate di un mese. Nella pagina Licenza > Dettagli sull’utilizzo di Sites, l’esportazione CSV mostra le etichette dei mesi spostate un mese prima per gli utenti con fusi orari diversi da UTC. L’esportazione mostra ora le etichette del mese corrette indipendentemente dal fuso orario dell’utente. (CMGR-80903)
-
-* Il nome di un token di accesso riutilizzato non sovrascrive più il token esistente. Il riutilizzo di un nome di token di accesso esistente all’interno di un programma sovrascrive il token condiviso e crea segreti di accesso duplicati. Cloud Manager ora gestisce correttamente il riutilizzo dei nomi dei token, evitando sovrascritture e duplicati accidentali. (CMGR-81236)
+* L’arresto di una distribuzione di produzione pianificata ha restituito un errore. L’annullamento di una distribuzione di produzione al passaggio Pianificazione non è riuscito con un errore HTTP 500 perché il comando Annulla è stato interpretato in modo errato internamente. L’arresto di una distribuzione di produzione pianificata ora funziona correttamente. (CMGR-82228)
+* I dettagli di esecuzione della pipeline non si sono aperti oltre la prima pagina di risultati. Apertura dei dettagli di esecuzione per una pipeline che non si trovava nella pagina corrente reindirizzata in modo errato e non caricata. La pipeline selezionata viene ora caricata e i dettagli di esecuzione si aprono in modo affidabile, indipendentemente dal numero di pipeline di un programma. (CMGR-82574)
+* Push Git superiori a 1 MB non riusciti tramite il proxy Git. Un push Git con pacchetto superiore a circa 1 MB non è riuscito perché un’intestazione HTTP è stata inoltrata in modo errato a monte. Gli push di grandi dimensioni ora vengono completati correttamente tramite il proxy Git di Cloud Manager. (CMGR-82704)
+* Gli errori relativi al nome del token di accesso non venivano visualizzati durante la creazione o la ridenominazione dei token. Durante la creazione o la ridenominazione di un token di accesso all’archivio, non venivano visualizzati errori quali un nome già in uso o un nome riservato nell’interfaccia utente, lasciando gli utenti senza feedback. Questi messaggi di convalida vengono ora visualizzati correttamente. (CMGR-81582)
 
 
-<!--
-Known Issues {#known-issues}
--->
+<!-- There are no significant bug fixes in the December 2027 Cloud Manager release. -->
+
+<!-- ## Known issues {#known-issues} -->
+
+
