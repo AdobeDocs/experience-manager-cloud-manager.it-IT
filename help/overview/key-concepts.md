@@ -16,11 +16,9 @@ role_v2:
     internal-label: Admin
 source-git-commit: 628eceafe63153d64151937df85937135bdc8e7b
 workflow-type: tm+mt
-source-wordcount: 421
+source-wordcount: '421'
 ht-degree: 60%
-
 ---
-
 # Concetti fondamentali {#key-concepts}
 
 Cloud Manager include molti concetti e termini. Questo articolo riassume alcuni dei concetti più importanti per iniziare a utilizzare Cloud Manager.
